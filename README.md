@@ -1,27 +1,26 @@
-About gtdb_validation_tk
-========================
+About gtdb_validation_tk-feedstock
+==================================
+
+Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/gtdb_validation_tk-feedstock/blob/main/LICENSE.txt)
 
 Home: https://github.com/Ecogenomics/gtdb_validation_tk
 
 Package license: GPL-3.0-only
-
-Feedstock license: BSD-3-Clause
 
 Summary: This toolkit provides functionality for validation the GTDB Taxonomy.
 It is primarily intended to be used by the GTDB curation team, but has been
 made available in case others find it useful.
 
 
-
-
 Current build status
 ====================
 
 
-<table><tr><td>All platforms:</td>
+<table><tr>
+    <td>All platforms:</td>
     <td>
-      <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=10200&branchName=master">
-        <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/gtdb_validation_tk-feedstock?branchName=master">
+      <a href="https://github.com/conda-forge/gtdb_validation_tk-feedstock/actions/workflows/conda-build.yml">
+        <img src="https://github.com/conda-forge/gtdb_validation_tk-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
       </a>
     </td>
   </tr>
@@ -32,7 +31,7 @@ Current release info
 
 | Name | Downloads | Version | Platforms |
 | --- | --- | --- | --- |
-| [![Conda Recipe](https://img.shields.io/badge/recipe-gtdb_validation_tk-green.svg)](https://anaconda.org/conda-forge/gtdb_validation_tk) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/gtdb_validation_tk.svg)](https://anaconda.org/conda-forge/gtdb_validation_tk) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/gtdb_validation_tk.svg)](https://anaconda.org/conda-forge/gtdb_validation_tk) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/gtdb_validation_tk.svg)](https://anaconda.org/conda-forge/gtdb_validation_tk) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-gtdb__validation__tk-green.svg)](https://anaconda.org/conda-forge/gtdb_validation_tk) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/gtdb_validation_tk.svg)](https://anaconda.org/conda-forge/gtdb_validation_tk) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/gtdb_validation_tk.svg)](https://anaconda.org/conda-forge/gtdb_validation_tk) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/gtdb_validation_tk.svg)](https://anaconda.org/conda-forge/gtdb_validation_tk) |
 
 Installing gtdb_validation_tk
 =============================
@@ -41,25 +40,97 @@ Installing `gtdb_validation_tk` from the `conda-forge` channel can be achieved b
 
 ```
 conda config --add channels conda-forge
+conda config --set channel_priority strict
 ```
 
-Once the `conda-forge` channel has been enabled, `gtdb_validation_tk` can be installed with:
+How to use
+----------
+
+<details>
+<summary>With conda</summary>
 
 ```
 conda install gtdb_validation_tk
 ```
 
-It is possible to list all of the versions of `gtdb_validation_tk` available on your platform with:
+</details>
+
+<details>
+<summary>With mamba</summary>
+
+```
+mamba install gtdb_validation_tk
+```
+
+</details>
+
+<details>
+<summary>With pixi</summary>
+
+```
+# for adding to your local project
+pixi add gtdb_validation_tk
+# for installing globally
+pixi global install gtdb_validation_tk
+```
+
+</details>
+
+Search package versions
+-----------------------
+
+It is possible to list all of the versions of `gtdb_validation_tk` available on your platform:
+
+<details>
+<summary>With conda</summary>
 
 ```
 conda search gtdb_validation_tk --channel conda-forge
 ```
 
+</details>
+
+<details>
+<summary>With mamba</summary>
+
+```
+mamba search gtdb_validation_tk --channel conda-forge
+```
+
+</details>
+
+<details>
+<summary>With pixi</summary>
+
+```
+pixi search gtdb_validation_tk --channel conda-forge
+```
+
+</details>
+
+<details>
+<summary>With mamba repoquery, which may provide more information</summary>
+
+```
+# Search all versions available on your platform:
+mamba repoquery search gtdb_validation_tk --channel conda-forge
+
+# List packages depending on `gtdb_validation_tk`:
+mamba repoquery whoneeds gtdb_validation_tk --channel conda-forge
+
+# List dependencies of `gtdb_validation_tk`:
+mamba repoquery depends gtdb_validation_tk --channel conda-forge
+```
+
+</details>
+
+
 
 About conda-forge
 =================
 
-[![Powered by NumFOCUS](https://img.shields.io/badge/powered%20by-NumFOCUS-orange.svg?style=flat&colorA=E1523D&colorB=007D8A)](http://numfocus.org)
+[![Powered by
+NumFOCUS](https://img.shields.io/badge/powered%20by-NumFOCUS-orange.svg?style=flat&colorA=E1523D&colorB=007D8A)](https://numfocus.org)
 
 conda-forge is a community-led conda channel of installable packages.
 In order to provide high-quality builds, the process has been automated into the
@@ -69,17 +140,17 @@ for each of the installable packages. Such a repository is known as a *feedstock
 A feedstock is made up of a conda recipe (the instructions on what and how to build
 the package) and the necessary configurations for automatic building using freely
 available continuous integration services. Thanks to the awesome service provided by
-[CircleCI](https://circleci.com/), [AppVeyor](https://www.appveyor.com/)
-and [TravisCI](https://travis-ci.com/) it is possible to build and upload installable
-packages to the [conda-forge](https://anaconda.org/conda-forge)
-[Anaconda-Cloud](https://anaconda.org/) channel for Linux, Windows and OSX respectively.
+[Azure](https://azure.microsoft.com/en-us/services/devops/) and [GitHub](https://github.com/)
+it is possible to build and upload installable packages to the
+[conda-forge](https://anaconda.org/conda-forge) [anaconda.org](https://anaconda.org/)
+channel for Linux, Windows and OSX respectively.
 
-To manage the continuous integration and simplify feedstock maintenance
+To manage the continuous integration and simplify feedstock maintenance,
 [conda-smithy](https://github.com/conda-forge/conda-smithy) has been developed.
 Using the ``conda-forge.yml`` within this repository, it is possible to re-render all of
 this feedstock's supporting files (e.g. the CI configuration files) with ``conda smithy rerender``.
 
-For more information please check the [conda-forge documentation](https://conda-forge.org/docs/).
+For more information, please check the [conda-forge documentation](https://conda-forge.org/docs/).
 
 Terminology
 ===========
@@ -106,19 +177,18 @@ merged, the recipe will be re-built and uploaded automatically to the
 everybody to install and use from the `conda-forge` channel.
 Note that all branches in the conda-forge/gtdb_validation_tk-feedstock are
 immediately built and any created packages are uploaded, so PRs should be based
-on branches in forks and branches in the main repository should only be used to
+on branches in forks, and branches in the main repository should only be used to
 build distinct package versions.
 
 In order to produce a uniquely identifiable distribution:
  * If the version of a package **is not** being increased, please add or increase
-   the [``build/number``](https://conda.io/docs/user-guide/tasks/build-packages/define-metadata.html#build-number-and-string).
+   the [``build/number``](https://docs.conda.io/projects/conda-build/en/latest/resources/define-metadata.html#build-number-and-string).
  * If the version of a package **is** being increased, please remember to return
-   the [``build/number``](https://conda.io/docs/user-guide/tasks/build-packages/define-metadata.html#build-number-and-string)
+   the [``build/number``](https://docs.conda.io/projects/conda-build/en/latest/resources/define-metadata.html#build-number-and-string)
    back to 0.
 
 Feedstock Maintainers
 =====================
 
 * [@aaronmussig](https://github.com/aaronmussig/)
-* [@dparks1134](https://github.com/dparks1134/)
 
