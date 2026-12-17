@@ -1,13 +1,13 @@
 {% set name = "gtdb_validation_tk" %}
-{% set version = "0.1.6" %}
+{% set version = "0.1.18" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 852db19529d312856dafa019a74d460b605d3a06a004be230d6a8568b81c8018
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: f706c572571e9bbc134f7ff658a2c58551af8433a7e3a7b3149e397539c175c9
 
 build:
   noarch: python
