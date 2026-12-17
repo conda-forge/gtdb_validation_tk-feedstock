@@ -12,23 +12,25 @@ source:
 build:
   noarch: python
   number: 0
-  script: "{{ PYTHON }} -m pip install . -vv"
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   entry_points:
     - gtdb_validation_tk = gtdb_validation_tk.__main__:main
 
 requirements:
   host:
-    - python
+    - python {{ python_min }}
     - pip
+    - setuptools
   run:
-    - python
+    - python >={{ python_min }}
     - numpy >=1.8.0
-    - biolib >=0.1.6
+    - biolib >=0.1.8
     - dendropy >=4.0.0
     - fuzzywuzzy
-    - phylorank >=0.1.0
 
 test:
+  requires:
+    - python {{ python_min }}
   imports:
     - gtdb_validation_tk
   commands:
